@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI产品经理成长中心</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">AI研学产品经理 · 第二大脑</div>
+    <h1>AI产品经理成长中心</h1>
+    <p>每天记录学习任务、AI实操、产品案例和工作复盘。</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>每日学习笔记</h2>
+      <p>这里会自动显示 notes 文件夹里的每日笔记。</p>
+      <div id="notes-list" class="links">
+        <span class="muted">正在加载笔记...</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>AI实操</h2>
+        <p>保存每天用到的AI工具、Prompt和实操结果。</p>
+        <a href="ai-practice.html">进入 AI 实操</a>
+      </div>
+
+      <div class="card">
+        <h2>Prompt库</h2>
+        <p>沉淀可复用的提示词，提升工作效率。</p>
+        <a href="prompt-library.html">进入 Prompt 库</a>
+      </div>
+
+      <div class="card">
+        <h2>工作项目</h2>
+        <p>记录 AI军团、数字孪生、未来城市等真实项目。</p>
+        <a href="projects.html">进入 工作项目</a>
+      </div>
+
+      <div class="card">
+        <h2>今日英语</h2>
+        <p>边做项目边学 GitHub、AI、产品经理常用英语。</p>
+        <a href="english.html">进入 英语词汇</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for LiuWanli · AI Product Manager Learning Journey</p>
+  </footer>
+
+  <script>
+    const notesList = document.querySelector("#notes-list");
+
+    fetch("notes/list.json", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("notes/list.json not found");
+        }
+        return response.json();
+      })
+      .then((notes) => {
+        if (!Array.isArray(notes) || notes.length === 0) {
+          notesList.innerHTML = '<span class="muted">还没有上传学习笔记。</span>';
+          return;
+        }
+
+        notesList.innerHTML = notes
+          .map((note) => `<a href="${note.url}">${note.title}</a>`)
+          .join("");
+      })
+      .catch(() => {
+        notesList.innerHTML = '<span class="muted">目录生成后，这里会自动显示笔记。</span>';
+      });
+  </script>
+</body>
+</html>
