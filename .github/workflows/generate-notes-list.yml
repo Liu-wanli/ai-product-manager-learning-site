@@ -1,0 +1,36 @@
+name: Generate notes list
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "notes/**/*.html"
+      - "scripts/generate-notes-list.js"
+      - ".github/workflows/generate-notes-list.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate notes/list.json
+        run: node scripts/generate-notes-list.js
+
+      - name: Commit updated notes list
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update notes list"
+          file_pattern: notes/list.json
